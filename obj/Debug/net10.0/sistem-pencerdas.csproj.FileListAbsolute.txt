@@ -1,0 +1,14 @@
+D:\Visual Studio\C#\sistem-pencerdas\bin\Debug\net10.0\sistem-pencerdas.exe
+D:\Visual Studio\C#\sistem-pencerdas\bin\Debug\net10.0\sistem-pencerdas.deps.json
+D:\Visual Studio\C#\sistem-pencerdas\bin\Debug\net10.0\sistem-pencerdas.runtimeconfig.json
+D:\Visual Studio\C#\sistem-pencerdas\bin\Debug\net10.0\sistem-pencerdas.dll
+D:\Visual Studio\C#\sistem-pencerdas\bin\Debug\net10.0\sistem-pencerdas.pdb
+D:\Visual Studio\C#\sistem-pencerdas\obj\Debug\net10.0\sistem-pencerdas.GeneratedMSBuildEditorConfig.editorconfig
+D:\Visual Studio\C#\sistem-pencerdas\obj\Debug\net10.0\sistem-pencerdas.AssemblyInfoInputs.cache
+D:\Visual Studio\C#\sistem-pencerdas\obj\Debug\net10.0\sistem-pencerdas.AssemblyInfo.cs
+D:\Visual Studio\C#\sistem-pencerdas\obj\Debug\net10.0\sistem-pencerdas.csproj.CoreCompileInputs.cache
+D:\Visual Studio\C#\sistem-pencerdas\obj\Debug\net10.0\sistem-pencerdas.dll
+D:\Visual Studio\C#\sistem-pencerdas\obj\Debug\net10.0\refint\sistem-pencerdas.dll
+D:\Visual Studio\C#\sistem-pencerdas\obj\Debug\net10.0\sistem-pencerdas.pdb
+D:\Visual Studio\C#\sistem-pencerdas\obj\Debug\net10.0\sistem-pencerdas.genruntimeconfig.cache
+D:\Visual Studio\C#\sistem-pencerdas\obj\Debug\net10.0\ref\sistem-pencerdas.dll
