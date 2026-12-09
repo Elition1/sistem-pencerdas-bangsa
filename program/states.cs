@@ -75,12 +75,15 @@ public static class EcoClassAgent
     {
         var decision = Decide(reading);
 
+        // Output Keputusan diambil tanpa ada masalah
         if (decision != AgentAction.VENTILATE || feedback is null)
         {
             return (decision, "not checked", decision);
         }
 
         bool confirmed = VerifyFeedback(feedback);
+
+        // Output Verifikasi Ventilasi
         return confirmed
             ? (decision, "confirmed", AgentAction.VENTILATE)
             : (decision, "not confirmed", AgentAction.ESCALATE_TECH);
