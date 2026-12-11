@@ -12,3 +12,18 @@ D:\Visual Studio\C#\sistem-pencerdas\obj\Debug\net10.0\refint\sistem-pencerdas.d
 D:\Visual Studio\C#\sistem-pencerdas\obj\Debug\net10.0\sistem-pencerdas.pdb
 D:\Visual Studio\C#\sistem-pencerdas\obj\Debug\net10.0\sistem-pencerdas.genruntimeconfig.cache
 D:\Visual Studio\C#\sistem-pencerdas\obj\Debug\net10.0\ref\sistem-pencerdas.dll
+C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\bin\Debug\net10.0\sistem-pencerdas.exe
+C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\bin\Debug\net10.0\sistem-pencerdas.deps.json
+C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\bin\Debug\net10.0\sistem-pencerdas.runtimeconfig.json
+C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\bin\Debug\net10.0\sistem-pencerdas.dll
+C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\bin\Debug\net10.0\sistem-pencerdas.pdb
+C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\Debug\net10.0\sistem-pencerdas.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\Debug\net10.0\sistem-pencerdas.AssemblyInfoInputs.cache
+C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\Debug\net10.0\sistem-pencerdas.AssemblyInfo.cs
+C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\Debug\net10.0\sistem-pencerdas.csproj.CoreCompileInputs.cache
+C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\Debug\net10.0\sistem-pencerdas.sourcelink.json
+C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\Debug\net10.0\sistem-pencerdas.dll
+C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\Debug\net10.0\refint\sistem-pencerdas.dll
+C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\Debug\net10.0\sistem-pencerdas.pdb
+C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\Debug\net10.0\sistem-pencerdas.genruntimeconfig.cache
+C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\Debug\net10.0\ref\sistem-pencerdas.dll
