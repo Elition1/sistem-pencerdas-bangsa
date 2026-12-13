@@ -63,7 +63,7 @@ Menu yang tersedia:
 2. `Jalankan seluruh pengujian` — menjalankan skenario contoh yang tersedia.
 3. `Keluar` — menutup program.
 
-Pada simulasi interaktif, isi suhu, CO₂, jumlah penghuni, validitas sensor (`1` atau `0`), dan validitas kipas (`1` atau `0`). Kosongkan jumlah penghuni jika datanya tidak tersedia. Jika kondisi memerlukan ventilasi, program meminta ACK dan nilai `fan_rpm`.
+Pada simulasi interaktif, isi suhu, CO₂, jumlah penghuni, validitas sensor, dan kondisi kipas. Untuk status sensor atau kipas, masukkan `1` jika valid/berfungsi, `0` jika tidak valid/bermasalah, atau kosongkan jika statusnya tidak diketahui. Kosongkan jumlah penghuni jika datanya tidak tersedia. Jika kondisi memerlukan ventilasi, program meminta ACK dan nilai `fan_rpm`.
 
 ## Cara menguji
 

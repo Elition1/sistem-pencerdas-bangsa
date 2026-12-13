@@ -45,12 +45,16 @@ internal sealed class ConsoleApp
         }
     }
 
-    private static int GetInt(string promt) 
+    private static int? GetOptionalInt(string promt) 
     {
         while(true)
         {
             Console.Write(promt);
             string bilangan =  Console.ReadLine()?.Trim() ?? "";
+            if (bilangan.Length == 0)
+            {
+                return null;
+            } 
 
             if (int.TryParse(bilangan, out int value))
             {
@@ -76,7 +80,7 @@ internal sealed class ConsoleApp
         }
     }
 
-    private static int? GetOptionalInt(string promt)
+    private static int? GetOptionalBinary(string promt)
     {
         while (true)
         {
@@ -90,7 +94,7 @@ internal sealed class ConsoleApp
             {
                 return value;
             }
-            Console.WriteLine("Masukkan 1, 0, , atau kosongkan jika tidak tersedia");
+            Console.WriteLine("Masukkan 1, 0, atau kosongkan jika status tidak diketahui.");
         }
     }
 
@@ -137,27 +141,10 @@ internal sealed class ConsoleApp
         double tempC = GetDouble("Suhu ruangan (°C): ");
         double co2Ppm = GetDouble("Konsentrasi  CO2 (ppm): ");
         int? people = GetOptionalInt("Jumlah penghuni (kosongkan jika data tidak tersedia): ");
-        int sensorOk;
-        while(true)
-        {
-            sensorOk = GetInt("Validitas sensor (1 = valid, 0 = tidak valid): ");
-            if (sensorOk is 1 or 0)
-            {
-                break;
-            }
-            Console.WriteLine("Input tidak valid! coba lagi");
-        }
-
-        int fanOk;
-        while(true)
-        {
-            fanOk = GetInt("Validitas kipas (1 = valid, 0 = tidak valid): ");
-            if (fanOk is 1 or 0)
-            {
-                break;
-            }
-            Console.WriteLine("Input tidak valid! coba lagi");
-        }
+        int? sensorOk = GetOptionalBinary(
+            "Validitas sensor (1 = valid, 0 = tidak valid, kosong = tidak diketahui): ");
+        int? fanOk = GetOptionalBinary(
+            "Kondisi kipas (1 = berfungsi, 0 = bermasalah, kosong = tidak diketahui): ");
 
         var reading = new SensorReading("Manual", tempC, co2Ppm, people, sensorOk, fanOk);
 
@@ -169,7 +156,7 @@ internal sealed class ConsoleApp
             Console.WriteLine("\nPerintah VENTILATE dikirim");
             Console.Write("Masukkan feedback ACK (OK / selain OK): ");
             string ack = (Console.ReadLine() ?? "").Trim().ToUpperInvariant();
-            int fanRpm = GetInt("Masukkan fan_rpm (putaran kipas/menit): ");
+            int? fanRpm = GetOptionalInt("Masukkan fan_rpm (putaran kipas/menit): ");
 
             feedback = new FeedbackReading(ack, fanRpm);
             result = EcoClassAgent.RunCycle(reading, feedback);

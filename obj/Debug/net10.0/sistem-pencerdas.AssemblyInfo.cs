@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("sistem-pencerdas")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dc719b384da47dd788c29bb5debb6da4c85b2bb9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6abc868fd4a28f113adcc7f737c31c013021baf5")]
 [assembly: System.Reflection.AssemblyProductAttribute("sistem-pencerdas")]
 [assembly: System.Reflection.AssemblyTitleAttribute("sistem-pencerdas")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
