@@ -9,18 +9,19 @@ internal sealed class ConsoleApp
             Console.WriteLine("================================");
             Console.WriteLine("1. Simulasi keputusan ruangan");
             Console.WriteLine("2. Jalankan seluruh pengujian");
-            Console.WriteLine("3. Keluar");
-            Console.Write("Pilih menu (1-3): ");
+            Console.WriteLine("3. Proses dataset awal");
+            Console.WriteLine("4. Keluar");
+            Console.Write("Pilih menu (1-4): ");
             int choice;
             bool isValid;
             do
             {
                 isValid = int.TryParse(Console.ReadLine(), out choice);
-                if (!isValid || choice < 1 || choice > 3)
+                if (!isValid || choice < 1 || choice > 4)
                 {
                     Console.WriteLine("Input tidak valid! \nMasukkan angka antara 1 sampai 3: ");
                 }
-            } while(!isValid || choice < 1 || choice > 3);
+            } while(!isValid || choice < 1 || choice > 4);
             switch (choice)
             {
                 case 1:
@@ -36,6 +37,9 @@ internal sealed class ConsoleApp
                     RunTests();
                     break;
                 case 3:
+                    RunDataSet();
+                    break;
+                case 4:
                     Console.WriteLine("Terima kasih sudah menggunakan program ECO-CLASS");
                     return;
                 default:
@@ -233,6 +237,66 @@ internal sealed class ConsoleApp
         Console.WriteLine($"Lulus          : {passed}");
         Console.WriteLine($"Gagal          : {tests.Length - passed}");
         Console.WriteLine("============================================================\n");
+    }
+
+    private static void RunDataSet()
+    {
+        const string path = "K01_ECO_CLASS.csv";
+
+        if (!File.Exists(path))
+        {
+            Console.WriteLine($"Dataset tidak ditemukan: {Path.GetFullPath(path)}");
+            return;
+        }
+
+        var expected = new Dictionary<string, AgentAction>
+        {
+            ["C1"] = AgentAction.MONITOR,
+            ["C2"] = AgentAction.VENTILATE,
+            ["C3"] = AgentAction.VENTILATE,
+            ["C4"] = AgentAction.ECO_IDLE,
+            ["C5"] = AgentAction.VERIFY_SENSOR,
+            ["C6"] = AgentAction.ESCALATE_TECH
+        };
+
+        int passed = 0;
+        int failed = 0;
+
+        Console.WriteLine("\nID    EXPECTED           ACTUAL             STATUS");
+        Console.WriteLine(new string('-', 60));
+
+        foreach (string line in File.ReadLines(path).Skip(1)) // Lewati header
+        {
+            if (string.IsNullOrWhiteSpace(line))
+                continue;
+
+            string[] columns = line.Split(',');
+
+            var reading = new SensorReading(
+                columns[0],
+                double.Parse(columns[1], CultureInfo.InvariantCulture),
+                double.Parse(columns[2], CultureInfo.InvariantCulture),
+                int.Parse(columns[3], CultureInfo.InvariantCulture),
+                int.Parse(columns[4], CultureInfo.InvariantCulture),
+                int.Parse(columns[5], CultureInfo.InvariantCulture)
+            );
+
+            AgentAction expectedAction = expected[reading.Id];
+            AgentResult result = EcoClassAgent.Decide(reading);
+            bool isPassed = result.Decision == expectedAction;
+
+            if (isPassed)
+                passed++;
+            else
+                failed++;
+
+            Console.WriteLine(
+                $"{reading.Id,-5} {expectedAction,-18} {result.Decision,-18} " +
+                $"{(isPassed ? "PASS" : "FAIL")}");
+        }
+
+        Console.WriteLine(new string('-', 60));
+        Console.WriteLine($"Total: {passed + failed} | PASS: {passed} | FAIL: {failed}");
     }
 }
 
