@@ -33,7 +33,7 @@ Aturan diperiksa berurutan. Jika sebuah aturan menghasilkan tindakan, aturan ber
 5. **Verifikasi feedback:** ventilasi dikonfirmasi hanya jika ACK adalah `OK` dan `fan_rpm` lebih dari nol. Jika syarat tidak terpenuhi, hasil akhirnya `ESCALATE_TECH`.
 6. Jika semua kondisi sebelumnya lolos dan ambang tidak tercapai, hasilnya `MONITOR`.
 
-Validasi input membatasi suhu ke rentang **−10 sampai 50 °C**, CO₂ tidak boleh negatif, jumlah penghuni tidak boleh negatif, dan status sensor serta kipas hanya menerima `0` atau `1`.
+Validasi input membatasi suhu ke rentang **−10 sampai 50 °C**, CO₂ tidak boleh negatif, dan jumlah penghuni tidak boleh negatif. Status sensor dan kipas menerima `1`, `0`, atau input kosong untuk menyatakan status tidak diketahui.
 
 ## Manfaat
 
@@ -61,7 +61,8 @@ Menu yang tersedia:
 
 1. `Simulasi keputusan ruangan` — memasukkan data satu ruangan.
 2. `Jalankan seluruh pengujian` — menjalankan skenario contoh yang tersedia.
-3. `Keluar` — menutup program.
+3. `Proses dataset awal` — membaca dan mengevaluasi baris pada `K01_ECO_CLASS.csv`.
+4. `Keluar` — menutup program.
 
 Pada simulasi interaktif, isi suhu, CO₂, jumlah penghuni, validitas sensor, dan kondisi kipas. Untuk status sensor atau kipas, masukkan `1` jika valid/berfungsi, `0` jika tidak valid/bermasalah, atau kosongkan jika statusnya tidak diketahui. Kosongkan jumlah penghuni jika datanya tidak tersedia. Jika kondisi memerlukan ventilasi, program meminta ACK dan nilai `fan_rpm`.
 
@@ -77,6 +78,27 @@ Pada simulasi interaktif, isi suhu, CO₂, jumlah penghuni, validitas sensor, da
 Pengujian bawaan mencakup kondisi normal, ambang suhu dan CO₂, ruangan kosong, data tidak tersedia, sensor atau kipas bermasalah, dan feedback ventilasi. Hasil pengujian ditampilkan di terminal.
 
 Menu ini merupakan runner skenario yang berada di dalam aplikasi, belum berupa proyek unit test otomatis terpisah.
+
+### Pengujian dataset awal
+
+Pastikan `K01_ECO_CLASS.csv` berada di folder utama proyek, lalu:
+
+1. Jalankan `dotnet run` dari folder yang berisi `sistem-pencerdas.csproj`.
+2. Pilih menu `3`.
+3. Bandingkan kolom `EXPECTED` dan `ACTUAL`; baris berstatus `PASS` berarti keduanya sama.
+
+Dataset memiliki kolom `id`, `temp_c`, `co2_ppm`, `people`, `sensor_ok`, dan `fan_ok`. Pemrosesan dataset menjalankan keputusan awal melalui `EcoClassAgent.Decide`. Karena CSV belum berisi ACK dan `fan_rpm`, hasil `VENTILATE` pada C2 dan C3 adalah rekomendasi awal; dataset ini tidak menguji konfirmasi feedback kipas.
+
+Expected yang digunakan oleh menu dataset:
+
+| ID | Expected |
+| --- | --- |
+| C1 | `MONITOR` |
+| C2 | `VENTILATE` |
+| C3 | `VENTILATE` |
+| C4 | `ECO_IDLE` |
+| C5 | `VERIFY_SENSOR` |
+| C6 | `ESCALATE_TECH` |
 
 ### Pengujian manual melalui simulasi
 
@@ -101,6 +123,12 @@ Untuk menguji input angka non-finite, coba masukkan `NaN` atau `Infinity` pada p
 - `program/ConsoleApp.cs` — menu, input, output, simulasi, dan runner skenario.
 - `program/EcoClassAgent.cs` — validasi data, aturan keputusan, dan verifikasi feedback.
 - `program/AgentModels.cs` — enum dan record untuk data serta hasil keputusan.
+
+## Dokumen pendukung UAS
+
+- [`TEST_EVIDENCE.md`](TEST_EVIDENCE.md) — hasil skenario, dataset, trace, gangguan, dan catatan revisi.
+- [`SYSTEM_CARD.md`](SYSTEM_CARD.md) — tujuan, kemampuan, batasan, evaluasi, dan pengawasan manusia.
+- [`RISK_REGISTER.md`](RISK_REGISTER.md) — risiko utama, kontrol, dan tindak lanjut.
 
 ## Batasan simulasi
 

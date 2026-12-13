@@ -27,3 +27,7 @@ C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\Debug\net10.0\refin
 C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\Debug\net10.0\sistem-pencerdas.pdb
 C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\Debug\net10.0\sistem-pencerdas.genruntimeconfig.cache
 C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\Debug\net10.0\ref\sistem-pencerdas.dll
+C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\review-evidence\sistem-pencerdas.deps.json
+C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\review-evidence\sistem-pencerdas.runtimeconfig.json
+C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\review-evidence\sistem-pencerdas.dll
+C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\review-evidence\sistem-pencerdas.pdb
