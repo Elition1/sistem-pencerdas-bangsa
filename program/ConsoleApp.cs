@@ -265,7 +265,7 @@ internal sealed class ConsoleApp
         Console.WriteLine("\nID    EXPECTED           ACTUAL             STATUS");
         Console.WriteLine(new string('-', 60));
 
-        foreach (string line in File.ReadLines(path).Skip(1)) // Lewati header
+        foreach (string line in File.ReadLines(path).Skip(1)) 
         {
             if (string.IsNullOrWhiteSpace(line))
                 continue;
