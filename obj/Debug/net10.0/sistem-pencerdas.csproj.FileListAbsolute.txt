@@ -36,3 +36,7 @@ C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\check-null\sistem-p
 C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\check-null\sistem-pencerdas.runtimeconfig.json
 C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\check-null\sistem-pencerdas.dll
 C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\check-null\sistem-pencerdas.pdb
+C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\fixes-2026-12-14\sistem-pencerdas.deps.json
+C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\fixes-2026-12-14\sistem-pencerdas.runtimeconfig.json
+C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\fixes-2026-12-14\sistem-pencerdas.dll
+C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\fixes-2026-12-14\sistem-pencerdas.pdb

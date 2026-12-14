@@ -1,21 +1,23 @@
 # ECO-CLASS — Test Evidence
 
-**Tanggal pengujian:** 13 Desember 2026  
-**Versi/runtime:** .NET SDK 10.0.405, target `net10.0`  
+**Tanggal pengujian:** 14 Desember 2026
+
+**Versi/runtime:** .NET SDK 10.0.405, target `net10.0`
+
 **Folder kerja:** folder proyek yang berisi `sistem-pencerdas.csproj` dan `K01_ECO_CLASS.csv`
 
 ## Cara mereproduksi
 
-Output `bin/Debug/net10.0` sedang terkunci saat pengujian ini. Build alternatif berikut berhasil dan menghasilkan program dari source saat ini:
+Build verifikasi menggunakan output terpisah berikut dan berhasil menghasilkan program dari source saat ini:
 
 ```powershell
-dotnet build --no-restore -p:OutputPath=obj\review-evidence\ -p:UseAppHost=false
+dotnet build --no-restore -p:OutputPath=obj\fixes-2026-12-14\ -p:UseAppHost=false
 ```
 
 Jalankan dari folder proyek:
 
 ```powershell
-dotnet .\obj\review-evidence\sistem-pencerdas.dll
+dotnet .\obj\fixes-2026-12-14\sistem-pencerdas.dll
 ```
 
 Pilih menu `2` untuk test skenario, menu `3` untuk dataset, dan menu `4` untuk keluar.
@@ -33,6 +35,7 @@ Menu `2` menjalankan 14 skenario: **14 lulus, 0 gagal**. Tabel berikut memuat co
 | T5 | 27°C, CO₂ 800, penghuni tidak diketahui, sensor 1, kipas 1 | `VERIFY_SENSOR` | `VERIFY_SENSOR` | PASS | Jumlah penghuni tidak tersedia. |
 | T6 | 30°C, CO₂ 1600, penghuni 24, sensor 0, kipas 0 | `VERIFY_SENSOR` | `VERIFY_SENSOR` | PASS | Sensor dan kipas bermasalah; sensor diprioritaskan. |
 | T7 | 30°C, CO₂ 1600, penghuni 24, sensor 1, kipas 1, ACK OK, RPM 0 | `ESCALATE_TECH` | `ESCALATE_TECH` | PASS | ACK diterima, tetapi putaran kipas tidak terkonfirmasi. |
+| T8 | 30°C, CO₂ 1600, penghuni 24, sensor 1, kipas 1, ACK ERROR, RPM 1200 | `ESCALATE_TECH` | `ESCALATE_TECH` | PASS | ACK gagal walaupun RPM positif. |
 
 Menu runner juga mencetak `Total pengujian: 14`, `Lulus: 14`, `Gagal: 0`. PASS berarti actual cocok dengan expected yang sudah ditetapkan di skenario.
 
@@ -50,6 +53,15 @@ Menu `3` membaca `K01_ECO_CLASS.csv` dan membandingkan keputusan awal yang dikem
 | C6 | `ESCALATE_TECH` | `ESCALATE_TECH` | PASS |
 
 **Total: 6 PASS, 0 FAIL.** CSV tidak memuat ACK/RPM; karena itu C2 dan C3 menguji keputusan awal `VENTILATE`, bukan keberhasilan kipas.
+
+## Pemeriksaan input sensor tidak tersedia
+
+Dua simulasi manual dijalankan dengan data lain valid dan satu pengukuran dikosongkan:
+
+| Input kosong | Tampilan hasil | Keputusan |
+| --- | --- | --- |
+| Suhu | Suhu: `Tidak tersedia`; CO₂: 800 ppm | `VERIFY_SENSOR` |
+| CO₂ | Suhu: 26°C; CO₂: `Tidak tersedia` | `VERIFY_SENSOR` |
 
 ## Trace awal
 

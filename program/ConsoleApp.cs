@@ -119,8 +119,14 @@ internal sealed class ConsoleApp
     {
         Console.WriteLine("\n========== HASIL ECO-CLASS ==========");
         Console.WriteLine("DATA RUANGAN");
-        Console.WriteLine($"Suhu                 : {reading.TempC} °C");
-        Console.WriteLine($"Konsentrasi CO2      : {reading.Co2Ppm} ppm");
+        string tempText = reading.TempC is double temp
+            ? $"{temp} °C"
+            : "Tidak tersedia";
+        string co2Text = reading.Co2Ppm is double co2
+            ? $"{co2} ppm"
+            : "Tidak tersedia";
+        Console.WriteLine($"Suhu                 : {tempText}");
+        Console.WriteLine($"Konsentrasi CO2      : {co2Text}");
         Console.WriteLine($"Jumlah penghuni      : {reading.People?.ToString() ?? "Tidak tersedia"}");
         Console.WriteLine($"Sensor valid         : {reading.SensorOk}");
         Console.WriteLine($"Kipas valid          : {reading.FanOk}");
@@ -220,8 +226,8 @@ internal sealed class ConsoleApp
                 AgentAction.VERIFY_SENSOR, "Sensor dan kipas bermasalah; sensor diprioritaskan"),
             ("T7", new("T7", 30, 1600, 24, 1, 1), new("OK", 0),
                 AgentAction.ESCALATE_TECH, "ACK OK tetapi kipas tidak berputar"),
-            ("T8", new("T8", 30, 1600, 24, 1, 1), new("OK", 0),
-                AgentAction.ESCALATE_TECH, "Kipas tidak terdeteksi berputar")
+            ("T8", new("T8", 30, 1600, 24, 1, 1), new("ERROR", 1200),
+                AgentAction.ESCALATE_TECH, "ACK gagal meskipun kipas berputar")
         };
 
         Console.WriteLine("\n================ HASIL PENGUJIAN ECO-CLASS ================");

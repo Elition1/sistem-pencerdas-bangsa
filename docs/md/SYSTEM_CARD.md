@@ -16,7 +16,7 @@ Agen memakai aturan berurutan: sensor harus valid; status kipas harus valid; dat
 
 ## Kemampuan dan evaluasi
 
-Program menjalankan aturan atas input baru, memvalidasi rentang/nilai yang dikenal, menangani nilai tidak diketahui, membaca dataset awal, dan menampilkan trace. Pada pengujian 13 Desember 2026, enam baris dataset cocok dengan expected (6/6); runner skenario menghasilkan 14 lulus dari 14. Angka ini hanya menunjukkan kecocokan terhadap expected pada skenario simulasi tersebut, bukan akurasi dunia nyata.
+Program menjalankan aturan atas input baru, memvalidasi rentang/nilai yang dikenal, menangani nilai tidak diketahui, membaca dataset awal, dan menampilkan trace. Pada pengujian 14 Desember 2026, enam baris dataset cocok dengan expected (6/6); runner skenario menghasilkan 14 lulus dari 14. Angka ini hanya menunjukkan kecocokan terhadap expected pada skenario simulasi tersebut, bukan akurasi dunia nyata.
 
 ## Batasan dan risiko
 
