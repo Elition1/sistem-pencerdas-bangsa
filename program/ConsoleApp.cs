@@ -68,12 +68,16 @@ internal sealed class ConsoleApp
         }        
     }
 
-    private static double GetDouble(string promt)
+    private static double? GetOptionalDouble(string promt)
     {
         while (true)
         {
             Console.Write(promt);
             string raw = (Console.ReadLine() ?? "").Trim().Replace(',', '.');
+            if (raw.Length == 0)
+            {
+                return null;
+            } 
             if (double.TryParse(raw, NumberStyles.Float, 
             CultureInfo.InvariantCulture, out double value) && 
             double.IsFinite(value))
@@ -142,8 +146,8 @@ internal sealed class ConsoleApp
         Console.WriteLine("Simulasi agen pendukung keputusan ventilasi ruang kelas");
         Console.WriteLine("Masukkan data kondisi ruangan!\n");
 
-        double tempC = GetDouble("Suhu ruangan (°C): ");
-        double co2Ppm = GetDouble("Konsentrasi  CO2 (ppm): ");
+        double? tempC = GetOptionalDouble("Suhu ruangan (°C): ");
+        double? co2Ppm = GetOptionalDouble("Konsentrasi  CO2 (ppm): ");
         int? people = GetOptionalInt("Jumlah penghuni (kosongkan jika data tidak tersedia): ");
         int? sensorOk = GetOptionalBinary(
             "Validitas sensor (1 = valid, 0 = tidak valid, kosong = tidak diketahui): ");
