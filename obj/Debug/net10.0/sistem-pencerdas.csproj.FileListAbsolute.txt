@@ -31,3 +31,4 @@ C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\review-evidence\sis
 C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\review-evidence\sistem-pencerdas.runtimeconfig.json
 C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\review-evidence\sistem-pencerdas.dll
 C:\Users\LENOVO\Documents\Siscer\sistem-pencerdas-bangsa\obj\review-evidence\sistem-pencerdas.pdb
+D:\Visual Studio\C#\sistem-pencerdas\obj\Debug\net10.0\sistem-pencerdas.sourcelink.json

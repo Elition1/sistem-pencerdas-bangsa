@@ -5,6 +5,7 @@ using System.IO.Pipelines;
 using System.Net;
 using System.Runtime.CompilerServices;
 
+// Definisikan Agent Action dilakukan
 public enum AgentAction
 {
     VERIFY_SENSOR,
@@ -14,6 +15,7 @@ public enum AgentAction
     MONITOR
 }
 
+// Definisikan State Agent yang dilakukan
 public enum AgentState
 {
     MENERIMA_DATA,
@@ -24,6 +26,7 @@ public enum AgentState
     VERIFIKASI_FEEDBACK
 }
 
+// Definisikan Sensor Agent untuk Pembacaan Data
 public record SensorReading(
     string Id,
     double? TempC,
@@ -33,8 +36,10 @@ public record SensorReading(
     int? FanOk
 );
 
+// Definisikan Kondisi Kipas dan Kecepatannya 
 public record FeedbackReading(string? Ack, int? FanRpm);
 
+// Membuat hasil Keputusan Agen yang dilakukan
 public record AgentResult(
     AgentAction Decision,
     string Explanation,
@@ -43,6 +48,7 @@ public record AgentResult(
     FeedbackVerificationStatus FeedbackStatus
 );
 
+// Mendefinisikan hasil statis verifikasi feedback
 public enum FeedbackVerificationStatus
 {
     NotChecked,

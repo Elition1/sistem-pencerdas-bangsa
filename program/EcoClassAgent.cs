@@ -1,9 +1,10 @@
 public static class EcoClassAgent
 {
-    // Named thresholds ("ketentuan simulasi")
+    // Batasan Aturan Tetap
     public const int Co2Threshold = 1000;
     public const int TempThreshold = 29;
 
+    // Validasi Ruang data Input 
     private static void ValidateRoomData(SensorReading r) {
         if (r.TempC is double temp &&
             (!double.IsFinite(temp) || temp < -10 || temp > 50))
@@ -32,7 +33,7 @@ public static class EcoClassAgent
         }
     }
 
-    // Step 3: Ordered, first-match-wins decision function (States S1–S4)
+    // Berurutan, Hasil keputusan berdasarkan aturan yang dilanggar pertama
     public static AgentResult Decide(SensorReading r)
     {
         ArgumentNullException.ThrowIfNull(r);
