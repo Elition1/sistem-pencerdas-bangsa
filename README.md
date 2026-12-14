@@ -136,3 +136,13 @@ Untuk menguji input angka non-finite, coba masukkan `NaN` atau `Infinity` pada p
 - Pesan pengiriman `VENTILATE` hanya simulasi; aplikasi tidak mengirim perintah ke kipas sungguhan.
 - ACK dan RPM juga dimasukkan manual, bukan dibaca dari perangkat.
 - Ambang keputusan mengikuti konstanta yang ditetapkan di kode dan perlu disesuaikan sebelum digunakan pada lingkungan nyata.
+
+## Penggunaan AI
+- ChatGPT: digunakan sebagai pembantu dalam mengoreksi pekerjaan
+- Claude: digunakan sebagai pembimbing dalam mengerjakan supaya tidak kemana-mana
+
+## Kontribusi Proyek
+- Edgar : State dan Action
+- Ahong : Membuat Logic dan Algoritma
+- Theo : Testing
+
