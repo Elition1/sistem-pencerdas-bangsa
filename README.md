@@ -141,3 +141,8 @@ Untuk menguji input angka non-finite, coba masukkan `NaN` atau `Infinity` pada p
 - ChatGPT: digunakan sebagai pembantu dalam mengoreksi pekerjaan
 - Claude: digunakan sebagai pembimbing dalam mengerjakan supaya tidak kemana-mana
 
+## Kontribusi Proyek
+- Edgar : State dan Action
+- Ahong : Membuat Logic dan Algoritma
+- Theo : Testing
+
