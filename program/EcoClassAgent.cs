@@ -1,3 +1,5 @@
+//"otak" ECO-CLASS 
+
 public static class EcoClassAgent
 {
     // Batasan Aturan Tetap
