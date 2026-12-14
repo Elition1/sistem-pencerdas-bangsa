@@ -1,6 +1,9 @@
 using System.Globalization;
+//interface konsol ECO-CLASS : menampikkan menu, membaca input, dan mencetak hasil.
+// keputtusannya akan dobuat oleh class EcoClassAgent.
 internal sealed class ConsoleApp
 {
+    //menu utama
     public void Run()
     {
         while(true) {
@@ -12,6 +15,8 @@ internal sealed class ConsoleApp
             Console.WriteLine("3. Proses dataset awal");
             Console.WriteLine("4. Keluar");
             Console.Write("Pilih menu (1-4): ");
+
+            //baca input
             int choice;
             bool isValid;
             do
@@ -24,6 +29,8 @@ internal sealed class ConsoleApp
             } while(!isValid || choice < 1 || choice > 4);
             switch (choice)
             {
+                    //menu 1 : simulasi manual
+                    //Input yang mustahil ditolak oleh validasi agen dan pesannya ditampilkan.
                 case 1:
                     try
                     {
@@ -33,22 +40,24 @@ internal sealed class ConsoleApp
                         Console.WriteLine($"\nInput tidak valid: {error.Message}\n");
                     }
                     break;
-                case 2:
+                case 2: //menjalankan seluruh scenario program
                     RunTests();
                     break;
-                case 3:
+                case 3: //proses dataset awal K01_ECO_CLASS.csv
                     RunDataSet();
                     break;
-                case 4:
+                case 4://keluar
                     Console.WriteLine("Terima kasih sudah menggunakan program ECO-CLASS");
                     return;
-                default:
+                default://tidak valid
                     Console.WriteLine("Pilihan tidak tersedia");
                     break;
             } 
         }
     }
 
+    //membaca bilangan bulat (boleh bernilai berapa pun). Dikosongkan = null (data tidak tersedia).
+    //dipakai untuk jumlah penghuni dan fan_rpm.
     private static int? GetOptionalInt(string promt) 
     {
         while(true)
@@ -67,7 +76,7 @@ internal sealed class ConsoleApp
             Console.WriteLine("Masukan bilangan bulat yang valid");
         }        
     }
-
+    //membaca angka desimal yang wajib diisi (koma diterima sebagai titik). diulang sampai input valid.
     private static double? GetOptionalDouble(string promt)
     {
         while (true)
@@ -87,7 +96,7 @@ internal sealed class ConsoleApp
             Console.WriteLine("Masukkan angka yang valid (mis. 27.5)");
         }
     }
-
+    //membaca status biner, yaitu hanya 1, 0, atau kosong (= tidak diketahui). dipakai untuk status sensor dan kipas
     private static int? GetOptionalBinary(string promt)
     {
         while (true)
@@ -105,7 +114,7 @@ internal sealed class ConsoleApp
             Console.WriteLine("Masukkan 1, 0, atau kosongkan jika status tidak diketahui.");
         }
     }
-
+    //mencetak data ruangan. jejak state, keputusan akhir, dan penjelasannya
     private static void PrintResult(SensorReading reading, AgentResult result, FeedbackReading? feedback)
     {
         Console.WriteLine("\n========== HASIL ECO-CLASS ==========");
@@ -121,7 +130,7 @@ internal sealed class ConsoleApp
         {
             Console.WriteLine($"- {state}");
         } 
-
+        //penjelasannya sesuai dengan hasil pemeriksaan feedback kipas
         string explanation = result.FeedbackStatus switch
         {
             FeedbackVerificationStatus.Confirmed =>
@@ -140,6 +149,8 @@ internal sealed class ConsoleApp
         Console.WriteLine(explanation);
         Console.WriteLine("=====================================\n");
     }
+
+    //menu 1 : pengguna mengisi data, agent memutuskan, lalu jika perlu ventilasi diminta feedback kipas
     private static void RunInteractive()
     {
         Console.WriteLine("\n========== ECO-CLASS ==========");
@@ -156,9 +167,11 @@ internal sealed class ConsoleApp
 
         var reading = new SensorReading("Manual", tempC, co2Ppm, people, sensorOk, fanOk);
 
+        //keputusan awal dari agent
         AgentResult result = EcoClassAgent.Decide(reading);
         FeedbackReading? feedback = null;
 
+        //hanya keputusan VENTILATE yg butuh feedback kipas
         if (result.Decision == AgentAction.VENTILATE)
         {
             Console.WriteLine("\nPerintah VENTILATE dikirim");
@@ -172,7 +185,10 @@ internal sealed class ConsoleApp
 
         PrintResult(reading, result, feedback);
     }
-    
+
+    //RUNTEST (bawaan)
+    //Tiap skenario punya data, feedback, hasil yg expected dan keterangan
+    //expected ditetapkan lebih dulu dr hitungan manual, bukan dari output program
     private static void RunTests()
     {
         var tests = new (string Id, SensorReading Reading, FeedbackReading? Feedback,
@@ -215,8 +231,10 @@ internal sealed class ConsoleApp
         int passed = 0;
 
         foreach (var test in tests)
-        {
+        {    
+            //jalankan 1 siklus full 
             AgentResult result = EcoClassAgent.RunCycle(test.Reading, test.Feedback);
+            //khusus T5 (penghuni kosong), jejak state jg harus berhenti di CEK_PENGHUNI
             bool stateLogCorrect = test.Id != "T5" ||
                 result.StateLog.SequenceEqual(new[]
                 {
@@ -226,6 +244,7 @@ internal sealed class ConsoleApp
                     AgentState.CEK_PENGHUNI
                 });
 
+            //lulus jika tindakan akhir sama dengan expeted
             bool success = result.FinalAction == test.Expected && stateLogCorrect;
             if (success)
             {
@@ -242,10 +261,13 @@ internal sealed class ConsoleApp
         Console.WriteLine($"Gagal          : {tests.Length - passed}");
         Console.WriteLine("============================================================\n");
     }
-
+    /**
+    Menu 3: membaca K01_ECO_CLASS.csv, menjalankan keputusan awal untuk setiap barus
+    lalu membandingkannya dengan expected hasil hitungan manual
+    */
     private static void RunDataSet()
     {
-        const string path = "K01_ECO_CLASS.csv";
+        const string path = "K01_ECO_CLASS.csv";//folder csv
 
         if (!File.Exists(path))
         {
@@ -253,7 +275,7 @@ internal sealed class ConsoleApp
             return;
         }
 
-        var expected = new Dictionary<string, AgentAction>
+        var expected = new Dictionary<string, AgentAction>//expected per ID dr hitungan manual
         {
             ["C1"] = AgentAction.MONITOR,
             ["C2"] = AgentAction.VENTILATE,
@@ -269,11 +291,13 @@ internal sealed class ConsoleApp
         Console.WriteLine("\nID    EXPECTED           ACTUAL             STATUS");
         Console.WriteLine(new string('-', 60));
 
+        //lewati baris judul, lalu proses tiap baris data
         foreach (string line in File.ReadLines(path).Skip(1)) 
         {
             if (string.IsNullOrWhiteSpace(line))
                 continue;
 
+            //kolom : id, temp_c,co2_ppm, people, sensor_ok, fan_ok
             string[] columns = line.Split(',');
 
             var reading = new SensorReading(
@@ -286,6 +310,7 @@ internal sealed class ConsoleApp
             );
 
             AgentAction expectedAction = expected[reading.Id];
+            //hanya keputusan awal yang dibandingkan
             AgentResult result = EcoClassAgent.Decide(reading);
             bool isPassed = result.Decision == expectedAction;
 
